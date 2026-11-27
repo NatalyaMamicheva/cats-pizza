@@ -30,7 +30,8 @@ export function Header({ onCartClick }: HeaderProps) {
           </NavLink>
           <NavLink
             to="/orders"
-            className={({ isActive }) => (isActive ? 'nav__link nav__link--active' : 'nav__link')}>
+            className={({ isActive }) => (isActive ? 'nav__link nav__link--active' : 'nav__link')}
+            data-testID="openMyOrders">
             Мои заказы
           </NavLink>
           <button
@@ -38,6 +39,7 @@ export function Header({ onCartClick }: HeaderProps) {
             className={
               itemsCount > 0 ? 'nav__cart-button nav__cart-button--active' : 'nav__cart-button'
             }
+            data-testId="openCartButton"
             onClick={onCartClick}>
             Корзина{itemsCount > 0 ? ` (${itemsCount})` : ''}
           </button>
@@ -48,6 +50,7 @@ export function Header({ onCartClick }: HeaderProps) {
             <button
               type="button"
               className="auth__link"
+              data-testID="signOutButton"
               onClick={logout}
               style={{ background: 'none', border: 'none', padding: 0 }}>
               Выйти
@@ -56,6 +59,7 @@ export function Header({ onCartClick }: HeaderProps) {
             <button
               type="button"
               className="auth__link"
+              data-testID="signInButton"
               onClick={() => openAuthModal()}
               style={{ background: 'none', border: 'none', padding: 0 }}>
               Войти
