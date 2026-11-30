@@ -8,13 +8,15 @@ import { CheckoutPage } from '../POM/pages/CheckoutPage';
 import { OrdersPage } from '../POM/pages/OrdersPage';
 
 test.describe.serial('Make orders', () => {
+  test.beforeEach(async ({ homePage }) => {
+    await homePage.openHomePage();
+  });
   test.afterEach(async ({ request }) => {
     const clenupApi = new CleanupApi(request);
     await clenupApi.deleteOrdersByEmail(testUsers.existing.email);
   });
 
   test('Test make order with login in checkout', async ({ homePage, checkoutPage, ordersPage }) => {
-    await homePage.openPage();
     await homePage.addFirstCatToCart();
     await homePage.goToCheckoutFromCart();
     await checkoutPage.signInInCheckout(testUsers.existing.email, testUsers.existing.password);
@@ -25,7 +27,6 @@ test.describe.serial('Make orders', () => {
   });
 
   test('Test make order after login', async ({ homePage, authModal, checkoutPage, ordersPage }) => {
-    await homePage.openPage();
     await authModal.openAuthModal();
     await authModal.signIn(testUsers.existing.email, testUsers.existing.password);
     await authModal.assertSignedIn();

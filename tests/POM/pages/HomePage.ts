@@ -1,12 +1,23 @@
-import { type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 export class HomePage {
   constructor(private page: Page) {
     this.page = page;
   }
 
-  async openPage() {
+  async openHomePage() {
     await this.page.goto('/');
+  }
+
+  async assertLodedHomePage() {
+    await expect(this.page).toHaveURL('/');
+    await expect(this.page.getByTestId('homePageHeader')).toBeVisible();
+  }
+
+  async assertCardsVisible() {
+    const cards = this.page.getByTestId(/catCard/);
+    await expect(cards.first()).toBeVisible();
+    await expect(cards).toHaveCount(9);
   }
 
   async addFirstCatToCart() {
@@ -14,9 +25,26 @@ export class HomePage {
     await this.page.getByTestId('modalWindowAddToCartButton').click();
   }
 
-  async goToCheckoutFromCart() {
+  async assertCartBadgeCount(count: number) {
+    await expect(this.page.getByTestId('openCartButton')).toContainText(`${count}`);
+  }
+
+  async openCart() {
     await this.page.getByTestId('openCartButton').click();
+  }
+
+  async goToCartPage() {
     await this.page.getByTestId('makeOrderButton').click();
+  }
+
+  async assertCartPageOpened() {
+    await expect(this.page).toHaveURL(/\/cart$/);
+    await expect(this.page.getByRole('heading', { name: 'Корзина' })).toBeVisible();
+  }
+
+  async goToCheckoutFromCart() {
+    await this.openCart();
+    await this.goToCartPage();
     await this.page.getByTestId('goToCartPageButton').click();
   }
 }

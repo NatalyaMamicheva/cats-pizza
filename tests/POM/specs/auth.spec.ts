@@ -5,6 +5,10 @@ import { testUsers } from '../data/testData';
 test.describe('Auth user', () => {
   let createdUserEmail: string | null = null;
 
+  test.beforeEach(async ({ homePage }) => {
+    await homePage.openHomePage();
+  });
+
   test.afterAll(async ({ request }) => {
     if (!createdUserEmail) return;
 
@@ -14,16 +18,14 @@ test.describe('Auth user', () => {
     createdUserEmail = null;
   });
 
-  test('Test sign in', async ({ homePage, authModal }) => {
-    await homePage.openPage();
+  test('Test sign in', async ({ authModal }) => {
     await authModal.openAuthModal();
     await authModal.signIn(testUsers.existing.email, testUsers.existing.password);
     await authModal.assertSignedIn();
   });
 
-  test('Test sign up', async ({ homePage, authModal }) => {
+  test('Test sign up', async ({ authModal }) => {
     createdUserEmail = `${Date.now()}@test.ru`;
-    await homePage.openPage();
     await authModal.openAuthModal();
     await authModal.signUp('Рандом', createdUserEmail, testUsers.existing.password);
     await authModal.assertSignedIn();
