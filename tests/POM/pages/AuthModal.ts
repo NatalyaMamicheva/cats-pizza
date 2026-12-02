@@ -1,7 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 
 export class AuthModal {
-  constructor(private page: Page) {
+  private page: Page;
+  constructor(page: Page) {
     this.page = page;
   }
 
@@ -10,12 +11,14 @@ export class AuthModal {
   }
 
   async signIn(email: string, password: string) {
+    await this.openAuthModal();
     await this.page.getByLabel('Email:').fill(email);
     await this.page.getByLabel('Пароль:').fill(password);
     await this.page.getByTestId('signInOrSignUpButton').click();
   }
 
   async signUp(name: string, email: string, password: string) {
+    await this.openAuthModal();
     await this.page.getByTestId('registerButton').click();
     await this.page.getByLabel('Имя:').fill(name);
     await this.page.getByLabel('Email:').fill(email);

@@ -1,4 +1,4 @@
-import { test } from '../../fixtures/app.fixture';
+import { guestTest as test } from '../../fixtures/app.fixture';
 
 test.describe.serial('Home page and Cart page', () => {
   test.beforeEach(async ({ homePage }) => {
