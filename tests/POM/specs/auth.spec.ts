@@ -28,4 +28,33 @@ test.describe('Auth user', () => {
     await authModal.signUp('Рандом', createdUserEmail, testUsers.existing.password);
     await authModal.assertSignedIn();
   });
+
+  test('Shows error for wrong password', async ({ homePage, authModal }) => {
+    await homePage.openHomePage();
+    await authModal.signIn(testUsers.existing.email, 'wrong-password');
+    await authModal.assertError('Неверный email или пароль');
+  });
+
+  test('Reject duplicate registration', async ({ authModal }) => {
+    await authModal.signUp('Ира', testUsers.existing.email, testUsers.existing.password);
+    await authModal.assertError('Пользователь с таким email уже существует');
+  });
+
+  test('Empty value Name', async ({ authModal }) => {
+    createdUserEmail = `${Date.now()}@test.ru`;
+    await authModal.signUp('', createdUserEmail, testUsers.existing.password);
+    await authModal.assertError('Введите имя.');
+  });
+
+  test('Empty value Email', async ({ authModal }) => {
+    createdUserEmail = `${Date.now()}@test.ru`;
+    await authModal.signUp('Ира', '', testUsers.existing.password);
+    await authModal.assertError('Введите email и пароль.');
+  });
+
+  test('Empty value Password', async ({ authModal }) => {
+    createdUserEmail = `${Date.now()}@test.ru`;
+    await authModal.signUp('Ира', createdUserEmail, '');
+    await authModal.assertError('Введите email и пароль.');
+  });
 });

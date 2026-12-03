@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 export class HomePage {
-  private page: Page
+  private page: Page;
   constructor(page: Page) {
     this.page = page;
   }
@@ -23,6 +23,11 @@ export class HomePage {
 
   async addFirstCatToCart() {
     await this.page.getByTestId('catCard_0').getByTestId('addToCartButton').click();
+    await this.page.getByTestId('modalWindowAddToCartButton').click();
+  }
+
+  async addSecondCatToCart() {
+    await this.page.getByTestId('catCard_1').getByTestId('addToCartButton').click();
     await this.page.getByTestId('modalWindowAddToCartButton').click();
   }
 

@@ -50,6 +50,7 @@ export function CartPage() {
                       </button>
                       <input
                         type="number"
+                        data-testid="itemCounter"
                         min={1}
                         value={item.quantity}
                         onChange={(e) =>

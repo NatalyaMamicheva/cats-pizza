@@ -3,6 +3,7 @@ import { HomePage } from '../POM/pages/HomePage';
 import { AuthModal } from '../POM/pages/AuthModal';
 import { CheckoutPage } from '../POM/pages/CheckoutPage';
 import { OrdersPage } from '../POM/pages/OrdersPage';
+import { CartPage } from '../POM/pages/CartPage';
 import path from 'path';
 import process from 'process';
 
@@ -14,6 +15,7 @@ type MyFixtures = {
   authModal: AuthModal;
   checkoutPage: CheckoutPage;
   ordersPage: OrdersPage;
+  cartPage: CartPage;
 };
 
 type AppOptions = {
@@ -50,6 +52,13 @@ const appTest = base.extend<MyFixtures>({
     // Используем значение фикстуры в тесте.
     // eslint-disable-next-line react-hooks/rules-of-hooks
     await use(ordersPage);
+  },
+  cartPage: async ({ page }, use) => {
+    // Настраиваем фикстуру.
+    const cartPage = new CartPage(page);
+    // Используем значение фикстуры в тесте.
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    await use(cartPage);
   },
 });
 export const guestTest = appTest;
