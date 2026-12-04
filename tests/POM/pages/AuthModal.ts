@@ -10,6 +10,14 @@ export class AuthModal {
     await this.page.getByTestId('signInButton').click();
   }
 
+  async openRegisterButton() {
+    await this.page.getByTestId('registerButton').click();
+  }
+
+  private getModalLocator() {
+    return this.page.getByTestId('modal');
+  }
+
   async signIn(email: string, password: string) {
     await this.openAuthModal();
     await this.page.getByLabel('Email:').fill(email);
@@ -33,5 +41,11 @@ export class AuthModal {
 
   async assertError(message: string) {
     await expect(this.page.getByText(message)).toBeVisible();
+  }
+  async assertSignInModalHasCorrectView() {
+    await expect(this.getModalLocator()).toHaveScreenshot('singInModal.png');
+  }
+  async assertSignUpModalHasCorrectView() {
+    await expect(this.getModalLocator()).toHaveScreenshot('singUpModal.png');
   }
 }

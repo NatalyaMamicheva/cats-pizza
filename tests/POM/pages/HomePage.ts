@@ -1,4 +1,6 @@
 import { expect, type Page } from '@playwright/test';
+import { CatsApi } from '../api/mockApi/CatsApi';
+import { CartApi } from '../api/mockApi/CartApi';
 
 export class HomePage {
   private page: Page;
@@ -8,6 +10,70 @@ export class HomePage {
 
   async openHomePage() {
     await this.page.goto('/');
+  }
+
+  async setupApiEmptyCart() {
+    const catsApi = new CatsApi(this.page);
+    const cartApi = new CartApi(this.page);
+
+    await catsApi.setCatsItems();
+    await cartApi.setEmptyCart();
+  }
+
+  async setupApiCartWithItem() {
+    const catsApi = new CatsApi(this.page);
+    const cartApi = new CartApi(this.page);
+
+    await catsApi.setCatsItems();
+    await cartApi.setCartWithOneItem();
+  }
+
+  private getModalLocator() {
+    return this.page.getByTestId('modal');
+  }
+
+  private getCartDrawerLocator() {
+    return this.page.getByTestId('cart-drawer');
+  }
+
+  async addFirstCatToCart() {
+    await this.openItemDetailModal();
+    await this.page.getByTestId('modalWindowAddToCartButton').click();
+  }
+
+  async openItemDetailModal() {
+    await this.page.getByTestId('catCard_0').getByTestId('addToCartButton').click();
+  }
+
+  async addSecondCatToCart() {
+    await this.page.getByTestId('catCard_1').getByTestId('addToCartButton').click();
+    await this.page.getByTestId('modalWindowAddToCartButton').click();
+  }
+
+  async openCart() {
+    await this.page.getByTestId('openCartButton').click();
+  }
+
+  async goToCartPage() {
+    await this.page.getByTestId('makeOrderButton').click();
+  }
+
+  async goToCheckoutFromCart() {
+    await this.openCart();
+    await this.goToCartPage();
+    await this.page.getByTestId('goToCartPageButton').click();
+  }
+
+  async assertCartPageOpened() {
+    await expect(this.page).toHaveURL(/\/cart$/);
+    await expect(this.page.getByRole('heading', { name: 'Корзина' })).toBeVisible();
+  }
+
+  async assertCartBadgeCount(count: number) {
+    await expect(this.page.getByTestId('openCartButton')).toContainText(`${count}`);
+  }
+  async assertCorrectPageViewWithItems() {
+    await expect(this.page).toHaveScreenshot('homePageWithItems.png');
   }
 
   async assertLodedHomePage() {
@@ -21,36 +87,14 @@ export class HomePage {
     await expect(cards).toHaveCount(9);
   }
 
-  async addFirstCatToCart() {
-    await this.page.getByTestId('catCard_0').getByTestId('addToCartButton').click();
-    await this.page.getByTestId('modalWindowAddToCartButton').click();
+  async assertCorrectPageViewWithOpenDetailModal() {
+    await expect(this.getModalLocator()).toHaveScreenshot('detailItemModal.png');
   }
 
-  async addSecondCatToCart() {
-    await this.page.getByTestId('catCard_1').getByTestId('addToCartButton').click();
-    await this.page.getByTestId('modalWindowAddToCartButton').click();
+  async assertCorrectPageViewWithOpenCartEmptyDrawer() {
+    await expect(this.getCartDrawerLocator()).toHaveScreenshot('cartEmptyDrawer.png');
   }
-
-  async assertCartBadgeCount(count: number) {
-    await expect(this.page.getByTestId('openCartButton')).toContainText(`${count}`);
-  }
-
-  async openCart() {
-    await this.page.getByTestId('openCartButton').click();
-  }
-
-  async goToCartPage() {
-    await this.page.getByTestId('makeOrderButton').click();
-  }
-
-  async assertCartPageOpened() {
-    await expect(this.page).toHaveURL(/\/cart$/);
-    await expect(this.page.getByRole('heading', { name: 'Корзина' })).toBeVisible();
-  }
-
-  async goToCheckoutFromCart() {
-    await this.openCart();
-    await this.goToCartPage();
-    await this.page.getByTestId('goToCartPageButton').click();
+  async assertCorrectPageViewWithOpenCartDrawerWithOneItem() {
+    await expect(this.getCartDrawerLocator()).toHaveScreenshot('cartDrawerWithOneItem.png');
   }
 }

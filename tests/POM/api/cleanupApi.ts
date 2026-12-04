@@ -1,11 +1,11 @@
-import { APIRequestContext } from '@playwright/test';
+import { type APIRequestContext } from '@playwright/test';
 
 export class CleanupApi {
-  constructor(
-    private request: APIRequestContext,
-    private apiURL: string = 'http://localhost:3001/api',
-  ) {
+  private request: APIRequestContext;
+  private apiURL: string = 'http://localhost:3001/api';
+  constructor(request: APIRequestContext, apiURL: string = 'http://localhost:3001/api') {
     this.request = request;
+    this.apiURL = apiURL;
   }
 
   async deleteOrdersByEmail(email: string) {
