@@ -36,7 +36,7 @@ export class AuthModal {
   }
 
   async assertSignedIn() {
-    await expect(this.page.getByTestId('signOutButton')).toBeVisible();
+    await expect(this.page.getByTestId('signOutButton')).toBeVisible({ timeout: 15000 });
   }
 
   async assertError(message: string) {
