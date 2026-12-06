@@ -1,5 +1,5 @@
 import { type Page } from '@playwright/test';
-import { oneOrder, emptyOrders } from '../../mockData/Orders';
+import { oneOrder, emptyOrders } from '../../mockData/orders';
 
 export class OrdersApi {
   private page: Page;
