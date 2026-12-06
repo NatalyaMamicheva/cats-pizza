@@ -1,5 +1,5 @@
 export const testUsers = {
-  existing: { email: 'nat@test.ru', password: 'Qwerty' },
+  existing: { email: 'nat@test.ru', password: 'Qwerty', name: 'Натали' },
 };
 
 export const testAddress = {

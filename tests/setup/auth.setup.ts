@@ -9,6 +9,11 @@ setup('Authenticate existing user', async ({ page }) => {
   const authModal = new AuthModal(page);
 
   await homePage.openHomePage();
+  await authModal.signUp(
+    testUsers.existing.name,
+    testUsers.existing.email,
+    testUsers.existing.password,
+  );
   await authModal.signIn(testUsers.existing.email, testUsers.existing.password);
   await authModal.assertSignedIn();
 
