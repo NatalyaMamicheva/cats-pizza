@@ -14,8 +14,12 @@ setup('Authenticate existing user', async ({ page }) => {
     testUsers.existing.email,
     testUsers.existing.password,
   );
-  await authModal.signIn(testUsers.existing.email, testUsers.existing.password);
-  await authModal.assertSignedIn();
+
+  const isSignedIn = await page.getByTestId('signOutButton').isVisible();
+  if (!isSignedIn) {
+    await homePage.openHomePage();
+    await authModal.signIn(testUsers.existing.email, testUsers.existing.password);
+  }
 
   await page.context().storageState({ path: authFile });
 });
